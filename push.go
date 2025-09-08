@@ -2,7 +2,6 @@ package getui
 
 import (
 	"context"
-	"errors"
 
 	"github.com/mitchellh/mapstructure"
 )
@@ -40,12 +39,7 @@ func (g *Getui) SinglePushByCid(ctx context.Context, body Push) (data map[string
 		return
 	}
 
-	if result.Code != 0 {
-		err = NewError(result.Code, result.Msg)
-		return
-	}
-	if resp.IsError() {
-		err = errors.New(resp.Status())
+	if err = getRestyError(resp, &result); err != nil {
 		return
 	}
 
