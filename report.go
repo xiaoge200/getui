@@ -10,8 +10,8 @@ import (
 	"github.com/mitchellh/mapstructure"
 )
 
+// 查询推送数据，可查询近 90 天内的数据
 func (g *Getui) GetPushReportByTaskIds(ctx context.Context, taskids []string, needGetuiByBrand *bool, actionId ...string) (data map[string]any, err error) {
-	// 查询推送数据，可查询近 90 天内的数据
 	if len(taskids) <= 0 {
 		return
 	}
@@ -47,8 +47,8 @@ func (g *Getui) GetPushReportByTaskIds(ctx context.Context, taskids []string, ne
 	return
 }
 
+// 根据任务组名查询推送结果，可查询近 70 天内的数据
 func (g *Getui) GetPushReportByGroupName(ctx context.Context, groupName string, needGetuiByBrand *bool, startDate, endDate *time.Time) (data map[string]any, err error) {
-	// 根据任务组名查询推送结果，可查询近 70 天内的数据
 	base := "/report/push/task_group/" + groupName
 	u, err := url.Parse(base)
 	if err != nil {
@@ -84,8 +84,8 @@ func (g *Getui) GetPushReportByGroupName(ctx context.Context, groupName string, 
 	return
 }
 
+// 获取推送实时结果
 func (g *Getui) GetPushReportDetailByTaskId(ctx context.Context, taskid ...string) (data map[string]any, err error) {
-	// 获取推送实时结果
 	if len(taskid) <= 0 {
 		return
 	}
@@ -108,8 +108,8 @@ func (g *Getui) GetPushReportDetailByTaskId(ctx context.Context, taskid ...strin
 	return
 }
 
+// 获取单日推送数据
 func (g *Getui) GetPushReportByDate(ctx context.Context, date time.Time, needGetuiByBrand *bool) (data map[string]any, err error) {
-	// 获取单日推送数据
 	base := "/report/push/date/" + date.Format(time.DateOnly)
 	u, err := url.Parse(base)
 	if err != nil {
@@ -139,8 +139,8 @@ func (g *Getui) GetPushReportByDate(ctx context.Context, date time.Time, needGet
 	return
 }
 
+// 查询应用当日可推送量和推送余量
 func (g *Getui) GetPushReportCount(ctx context.Context, date time.Time, needGetuiByBrand *bool) (data map[string]map[string]any, err error) {
-	// 查询应用当日可推送量和推送余量
 	var result GeTuiResponse
 	resp, err := g.client.R().
 		SetContext(ctx).
@@ -167,8 +167,8 @@ type userReportItem struct {
 	OnlineNum       int `json:"online_num" mapstructure:"online_num"`             // 在线用户数
 }
 
+// 查询应用当日可推送量和推送余量
 func (g *Getui) GetUserReportByDate(ctx context.Context, date time.Time) (data map[string]userReportItem, err error) {
-	// 查询应用当日可推送量和推送余量
 	var result GeTuiResponse
 	resp, err := g.client.R().
 		SetContext(ctx).
@@ -192,8 +192,8 @@ type onlineUserReport struct {
 	OnlineStatics map[string]int64 `json:"online_statics" mapstructure:"online_statics"` // 在线用户统计数据
 }
 
+// 获取24个小时在线用户数
 func (g *Getui) GetOnlineUserReport(ctx context.Context) (data *onlineUserReport, err error) {
-	// 获取24个小时在线用户数
 	var result GeTuiResponse
 	resp, err := g.client.R().
 		SetContext(ctx).

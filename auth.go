@@ -37,8 +37,8 @@ func isAuthRequest(ctx context.Context) bool {
 	return ok && is_auth == __IS_AUTH_VALUE
 }
 
+// 获取鉴权token
 func (g *Getui) Auth(ctx context.Context) (token *AuthToken, err error) {
-	// 获取鉴权token
 	var unixMilli = strconv.FormatInt(time.Now().UnixMilli(), 10)
 	var body = map[string]any{
 		"sign":      fmt.Sprintf("%x", sha256.Sum256([]byte(g.config.AppKey+unixMilli+g.config.MasterSecret))),
@@ -80,8 +80,8 @@ func (g *Getui) Auth(ctx context.Context) (token *AuthToken, err error) {
 	return
 }
 
+// 删除鉴权token
 func (g *Getui) UnAuth(ctx context.Context, token *AuthToken) (err error) {
-	// 删除鉴权token
 	var result GeTuiResponse
 
 	resp, err := g.client.R().

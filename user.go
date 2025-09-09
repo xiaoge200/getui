@@ -17,8 +17,8 @@ type CidAlias struct {
 	Alias string `json:"alias,omitempty" mapstructure:"alias"`
 }
 
+// 绑定别名
 func (g *Getui) BindCidAlias(ctx context.Context, dataList []CidAlias) (err error) {
-	// 绑定别名
 	if len(dataList) <= 0 {
 		return
 	}
@@ -40,8 +40,8 @@ func (g *Getui) BindCidAlias(ctx context.Context, dataList []CidAlias) (err erro
 	return
 }
 
+// 根据cid查询别名
 func (g *Getui) GetAliasByCid(ctx context.Context, cid string) (data *CidAlias, err error) {
-	// 根据cid查询别名
 	var result GeTuiResponse
 	resp, err := g.client.R().
 		SetContext(ctx).
@@ -65,8 +65,8 @@ type Cids struct {
 	Cid []string `json:"cid" mapstructure:"cid"`
 }
 
+// 根据别名查询cid
 func (g *Getui) GetCidByAlias(ctx context.Context, alias string) (data *Cids, err error) {
-	// 根据别名查询cid
 	var result GeTuiResponse
 	resp, err := g.client.R().
 		SetContext(ctx).
@@ -86,8 +86,8 @@ func (g *Getui) GetCidByAlias(ctx context.Context, alias string) (data *Cids, er
 	return
 }
 
+// 批量解除别名与cid的关系
 func (g *Getui) BatchUnBindCidAlias(ctx context.Context, dataList []CidAlias) (err error) {
-	// 批量解除别名与cid的关系
 	var result GeTuiResponse
 	resp, err := g.client.R().
 		SetContext(ctx).
@@ -105,8 +105,8 @@ func (g *Getui) BatchUnBindCidAlias(ctx context.Context, dataList []CidAlias) (e
 	return
 }
 
+// 解绑所有与该别名绑定的cid
 func (g *Getui) UnBindCidByAlias(ctx context.Context, alias string) (err error) {
-	// 解绑所有与该别名绑定的cid
 	var result GeTuiResponse
 	resp, err := g.client.R().
 		SetContext(ctx).
@@ -128,8 +128,8 @@ type CustomTags struct {
 	CustomTag []string `json:"custom_tag" mapstructure:"custom_tag"`
 }
 
+// 一个用户绑定一批标签，此操作为覆盖操作，会删除历史绑定的标签
 func (g *Getui) BindCidTag(ctx context.Context, cid string, body CustomTags) (err error) {
-	// 一个用户绑定一批标签，此操作为覆盖操作，会删除历史绑定的标签；
 	var result GeTuiResponse
 	resp, err := g.client.R().
 		SetContext(ctx).
@@ -148,8 +148,8 @@ func (g *Getui) BindCidTag(ctx context.Context, cid string, body CustomTags) (er
 	return
 }
 
+// 一批用户绑定一个标签，此接口为增量
 func (g *Getui) BatchBindCidTag(ctx context.Context, customTag string, body Cids) (data map[string]string, err error) {
-	// 一批用户绑定一个标签，此接口为增量
 	var result GeTuiResponse
 	resp, err := g.client.R().
 		SetContext(ctx).
@@ -170,8 +170,8 @@ func (g *Getui) BatchBindCidTag(ctx context.Context, customTag string, body Cids
 	return
 }
 
+// 解绑用户的某个标签属性，不影响其它标签
 func (g *Getui) BatchUnBindCidTag(ctx context.Context, customTag string, body Cids) (data map[string]string, err error) {
-	// 解绑用户的某个标签属性，不影响其它标签
 	var result GeTuiResponse
 	resp, err := g.client.R().
 		SetContext(ctx).
@@ -192,8 +192,8 @@ func (g *Getui) BatchUnBindCidTag(ctx context.Context, customTag string, body Ci
 	return
 }
 
+// 根据cid查询用户标签列表
 func (g *Getui) GetTagByCid(ctx context.Context, cid string) (data map[string][]string, err error) {
-	// 根据cid查询用户标签列表
 	var result GeTuiResponse
 	resp, err := g.client.R().
 		SetContext(ctx).
@@ -213,8 +213,8 @@ func (g *Getui) GetTagByCid(ctx context.Context, cid string) (data map[string][]
 	return
 }
 
+// 将单个或多个用户加入黑名单，对于黑名单用户在推送过程中会被过滤掉
 func (g *Getui) AddBlck(ctx context.Context, cid ...string) (err error) {
-	// 将单个或多个用户加入黑名单，对于黑名单用户在推送过程中会被过滤掉。
 	if len(cid) <= 0 {
 		return
 	}
@@ -236,8 +236,8 @@ func (g *Getui) AddBlck(ctx context.Context, cid ...string) (err error) {
 	return
 }
 
+// 将单个cid或多个cid用户移出黑名单，对于黑名单用户在推送过程中会被过滤掉的，不会给黑名单用户推送消息
 func (g *Getui) RemoveBlck(ctx context.Context, cid ...string) (err error) {
-	// 将单个cid或多个cid用户移出黑名单，对于黑名单用户在推送过程中会被过滤掉的，不会给黑名单用户推送消息
 	if len(cid) <= 0 {
 		return
 	}
@@ -264,8 +264,8 @@ type UserStatus struct {
 	Status        string `json:"status" mapstructure:"status"`
 }
 
+// 查询用户的状态
 func (g *Getui) GetUserStatus(ctx context.Context, cid ...string) (data map[string]UserStatus, err error) {
-	// 查询用户的状态
 	if len(cid) <= 0 {
 		return
 	}
@@ -298,8 +298,8 @@ type DeviceStatusData struct {
 	Data DeviceStatusItem `json:"data,omitempty"`
 }
 
+// 查询设备的状态
 func (g *Getui) GetDeviceStatus(ctx context.Context, cid ...string) (data map[string]DeviceStatusData, err error) {
-	// 查询设备的状态
 	if len(cid) <= 0 {
 		return
 	}
@@ -338,8 +338,8 @@ type UserDetailData struct {
 	InvalidCids []string            `json:"invalidCids" mapstructure:"invalidCids"`
 }
 
+// 查询用户的信息
 func (g *Getui) GetUserDetail(ctx context.Context, cid ...string) (data *UserDetailData, err error) {
-	// 查询用户的信息
 	if len(cid) <= 0 {
 		return
 	}
@@ -367,8 +367,8 @@ type Badge struct {
 	Badge string `json:"badge" mapstructure:"badge"`
 }
 
+// 通过cid通知个推服务器当前iOS设备的角标情况
 func (g *Getui) SetBadgeByCid(ctx context.Context, body Badge, cid ...string) (err error) {
-	// 通过cid通知个推服务器当前iOS设备的角标情况。
 	if len(cid) <= 0 {
 		return
 	}
@@ -403,8 +403,8 @@ type UserCount struct {
 	UserCount int `json:"user_count" mapstructure:"user_count"`
 }
 
+// 通过指定查询条件来查询满足条件的用户数量
 func (g *Getui) GetUserCount(ctx context.Context, body GetUserCountReq) (data *UserCount, err error) {
-	// 通过指定查询条件来查询满足条件的用户数量
 	var result GeTuiResponse
 	resp, err := g.client.R().
 		SetContext(ctx).
@@ -443,8 +443,8 @@ type BatchBindCidAndDTData struct {
 	ErrorList []errorDtItem `json:"errorList" mapstructure:"errorList"`
 }
 
+// 批量绑定或解绑cid和deviceToken的关系
 func (g *Getui) BatchBindCidAndDT(ctx context.Context, _type string, body BatchBindCidAndDTReq) (data *BatchBindCidAndDTData, err error) {
-	// 批量绑定或解绑cid和deviceToken的关系；
 	var result GeTuiResponse
 	resp, err := g.client.R().
 		SetContext(ctx).

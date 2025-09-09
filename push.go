@@ -25,8 +25,8 @@ const (
 	Push_Successed_Ignore  = "successed_ignore"  // 最近90天内不活跃用户不下发
 )
 
+// 向单个用户推送消息，可根据cid指定用户
 func (g *Getui) SinglePushByCid(ctx context.Context, body Push) (data map[string]map[string]string, err error) {
-	// 向单个用户推送消息，可根据cid指定用户
 	var result GeTuiResponse
 	resp, err := g.client.R().
 		SetContext(ctx).
@@ -47,8 +47,8 @@ func (g *Getui) SinglePushByCid(ctx context.Context, body Push) (data map[string
 	return
 }
 
+// 通过别名推送消息
 func (g *Getui) SinglePushByAlias(ctx context.Context, body Push) (data map[string]map[string]string, err error) {
-	// 通过别名推送消息
 	var result GeTuiResponse
 	resp, err := g.client.R().
 		SetContext(ctx).
@@ -74,8 +74,8 @@ type BatchPush struct {
 	MsgList []Push `json:"msg_list"`
 }
 
+// 通过别名推送消息
 func (g *Getui) BatchSinglePushByCid(ctx context.Context, body BatchPush) (data map[string]map[string]string, err error) {
-	// 通过别名推送消息
 	var result GeTuiResponse
 	resp, err := g.client.R().
 		SetContext(ctx).
@@ -96,8 +96,8 @@ func (g *Getui) BatchSinglePushByCid(ctx context.Context, body BatchPush) (data 
 	return
 }
 
+// 通过别名推送消息
 func (g *Getui) BatchSinglePushByAlias(ctx context.Context, body BatchPush) (data map[string]map[string]string, err error) {
-	// 通过别名推送消息
 	var result GeTuiResponse
 	resp, err := g.client.R().
 		SetContext(ctx).
@@ -122,8 +122,8 @@ type taskRespData struct {
 	TaskId string `json:"taskid" mapstructure:"taskid"`
 }
 
+// 创建消息
 func (g *Getui) CreateMessage(ctx context.Context, body Message) (data *taskRespData, err error) {
-	// 创建消息
 	var result GeTuiResponse
 	resp, err := g.client.R().
 		SetContext(ctx).
@@ -152,8 +152,8 @@ type PushBatch struct {
 	NeedAliasDetail *bool    `json:"need_alias_detail,omitempty"` // 是否返回别名详情,返回别名详情的前提：is_async=false
 }
 
+// 对列表中所有cid进行消息推送。调用此接口前需调用创建消息接口设置消息内容
 func (g *Getui) TaskPushByCids(ctx context.Context, body PushBatch) (data map[string]map[string]string, err error) {
-	// 对列表中所有cid进行消息推送。调用此接口前需调用创建消息接口设置消息内容。
 	var result GeTuiResponse
 	resp, err := g.client.R().
 		SetContext(ctx).
@@ -174,8 +174,8 @@ func (g *Getui) TaskPushByCids(ctx context.Context, body PushBatch) (data map[st
 	return
 }
 
+// 对列表中所有别名进行消息推送。调用此接口前需调用创建消息接口设置消息内容
 func (g *Getui) TaskPushByalias(ctx context.Context, body PushBatch) (data map[string]map[string]string, err error) {
-	//对列表中所有别名进行消息推送。调用此接口前需调用创建消息接口设置消息内容。
 	var result GeTuiResponse
 	resp, err := g.client.R().
 		SetContext(ctx).
@@ -202,8 +202,8 @@ type PushAll struct {
 	Audience  string `json:"audience"`   //推送目标用户该接口audience 对应值为all，表示推送所有用户
 }
 
+// 对指定应用的所有用户群发推送消息。支持定时、定速功能
 func (g *Getui) PushAll(ctx context.Context, body PushAll) (data *taskRespData, err error) {
-	// 对指定应用的所有用户群发推送消息。支持定时、定速功能
 	var result GeTuiResponse
 	resp, err := g.client.R().
 		SetContext(ctx).
@@ -225,8 +225,8 @@ func (g *Getui) PushAll(ctx context.Context, body PushAll) (data *taskRespData, 
 	return
 }
 
+// 对指定应用的符合筛选条件的用户群发推送消息。支持定时、定速功能
 func (g *Getui) PushByTag(ctx context.Context, body Push) (data *taskRespData, err error) {
-	// 对指定应用的符合筛选条件的用户群发推送消息。支持定时、定速功能。
 	var result GeTuiResponse
 	resp, err := g.client.R().
 		SetContext(ctx).
@@ -248,8 +248,8 @@ func (g *Getui) PushByTag(ctx context.Context, body Push) (data *taskRespData, e
 	return
 }
 
+// 根据标签过滤用户并推送。支持定时、定速功能
 func (g *Getui) FastPushByCustomTag(ctx context.Context, body Push) (data *taskRespData, err error) {
-	// 根据标签过滤用户并推送。支持定时、定速功能。
 	var result GeTuiResponse
 	resp, err := g.client.R().
 		SetContext(ctx).
@@ -271,8 +271,8 @@ func (g *Getui) FastPushByCustomTag(ctx context.Context, body Push) (data *taskR
 	return
 }
 
+// 对正处于推送状态，或者未接收的消息停止下发（只支持批量推和群推任务）
 func (g *Getui) StopTask(ctx context.Context, taskId string) (err error) {
-	// 对正处于推送状态，或者未接收的消息停止下发（只支持批量推和群推任务）
 	var result GeTuiResponse
 	resp, err := g.client.R().
 		SetContext(ctx).
@@ -298,8 +298,8 @@ type ScheduleTaskInfo struct {
 	PushTime            string `json:"push_time" mapstructure:"push_time"`
 }
 
+// 支持在推送完定时任务之后，查看定时任务状态，定时任务是否发送成功
 func (g *Getui) GetScheduleTask(ctx context.Context, taskId string) (data map[string]ScheduleTaskInfo, err error) {
-	// 支持在推送完定时任务之后，查看定时任务状态，定时任务是否发送成功。
 	var result GeTuiResponse
 	resp, err := g.client.R().
 		SetContext(ctx).
@@ -319,8 +319,8 @@ func (g *Getui) GetScheduleTask(ctx context.Context, taskId string) (data map[st
 	return
 }
 
+// 用来删除还未下发的任务，删除后定时任务不再触发(距离下发还有一分钟的任务，将无法删除，后续可以调用停止任务接口。)
 func (g *Getui) DelScheduleTask(ctx context.Context, taskId string) (err error) {
-	// 用来删除还未下发的任务，删除后定时任务不再触发(距离下发还有一分钟的任务，将无法删除，后续可以调用停止任务接口。)
 	var result GeTuiResponse
 	resp, err := g.client.R().
 		SetContext(ctx).
@@ -347,8 +347,8 @@ type TaskDetailData struct {
 	Detail []TaskDetail `json:"detail" mapstructure:"detail"`
 }
 
+// 调用此接口可以查询某任务下某cid的具体实时推送路径情况
 func (g *Getui) GetTaskDetailByCid(ctx context.Context, taskId, cid string) (data *TaskDetailData, err error) {
-	// 调用此接口可以查询某任务下某cid的具体实时推送路径情况
 	var result GeTuiResponse
 	resp, err := g.client.R().
 		SetContext(ctx).
