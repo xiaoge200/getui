@@ -18,19 +18,22 @@ type GetuiConfig struct {
 	MasterSecret string
 }
 
+type Option func(*Getui)
+
 type Getui struct {
-	config GetuiConfig
-	client *resty.Client
-	authMu sync.RWMutex
-	token  *AuthToken
+	baseUrl string
+	config  GetuiConfig
+	client  *resty.Client
+	authMu  sync.RWMutex
+	token   *AuthToken
 }
 
-func NewClient(c GetuiConfig) *Getui {
+func NewClient(c GetuiConfig, options ...Option) *Getui {
 	g := Getui{
-		config: c,
+		config:  c,
+		baseUrl: __base_url,
 	}
 	client := resty.New().
-		SetBaseURL(__base_url + "/" + c.AppId).
 		SetRetryCount(3).
 		SetTimeout(5 * time.Second).
 		SetRetryWaitTime(1 * time.Second).
@@ -38,7 +41,20 @@ func NewClient(c GetuiConfig) *Getui {
 		OnBeforeRequest(g.injectToken).
 		AddRetryCondition(g.handle401RetryCondition)
 	g.client = client
+	for _, option := range options {
+		option(&g)
+	}
+	if g.baseUrl != "" {
+		client.SetBaseURL(g.baseUrl + "/" + c.AppId)
+	}
+
 	return &g
+}
+
+func WithBaseUrl(baseUrl string) Option {
+	return func(g *Getui) {
+		g.baseUrl = baseUrl
+	}
 }
 
 // 确保返回一个可用 token，过期时自动刷新
